@@ -73,7 +73,7 @@ Remove only when supported by the digest itself:
 
 If two decisions conflict and the digest does not establish which is current, preserve both with an explicit conflict note and report it. Do not resolve the conflict by guessing or consulting external project state; that is an audit task.
 
-Preserve each retained item's stable `digest:item` ID, source reference, and content hash. Use `memory/file#session-ID` or `digest#section-ID`, never a renderer-generated Markdown anchor. For legacy items without metadata, assign a `legacy-<ordinal>` ID and report reduced reconciliation confidence.
+Preserve each retained item's stable `digest:item` ID, source reference, and content hash. When merging changes an item's wording, recompute its hash with the rule in [`semantic-core.md`](semantic-core.md) § Content hash. Use `memory/file#session-ID` or `digest#section-ID`, never a renderer-generated Markdown anchor. For legacy items without metadata, assign a `legacy-<ordinal>` ID and report reduced reconciliation confidence.
 
 ## 3. Rewrite with state
 
@@ -118,7 +118,7 @@ Keep the first-line marker exactly as received, including legacy marker names. U
 
 ## 4. Promote approved knowledge
 
-Before semantic synchronization, ask the user whether an environment variable for the semantic core is configured and ask for its exact name. Resolve that name as `{semantic-env-var}` and, when it is set, use its trusted `ingest.mjs` and `refine.mjs`. If the user has no such variable, or `{semantic-env-var}` is unset, do not guess a path; rewrite the digest, mark synchronization `unavailable`, and warn the user that the required environment variable is not configured.
+Before semantic synchronization, ask the user whether an environment variable for the semantic core is configured and ask for its exact name. Resolve that name as `{semantic-env-var}` and, when it is set, use its trusted `ingest.mjs` and `refine.mjs` as specified in [`semantic-core.md`](semantic-core.md), including how content hashes and source references are formed. If the user has no such variable, or `{semantic-env-var}` is unset, do not guess a path; rewrite the digest, mark synchronization `unavailable`, and warn the user that the required environment variable is not configured.
 
 For each surviving item, compare its stable `digest:item` ID and source reference with the previous digest before rewriting. If an existing approved record has the same item/source but a changed content hash, call `refine.mjs` with `type: "update"`, the old hash, and the new content. Use `ingest.mjs` plus `promote` only for new items or items whose prior approved hash is unavailable. Use `{memory-path}/vectors.db`, granular source references, and `jq -n --arg` for dynamic JSON values. Never promote directly without first ingesting, and never mark a failed operation as approved.
 
@@ -130,7 +130,7 @@ Suggested confidence:
 
 The operation is idempotent by `content_hash`. Reprocess every hash in the previous `digest:sync pending=...` marker before new items. Keep failed hashes in the new marker and retry them on the next run. This makes a temporary Ollama or runtime failure recoverable without rewriting the digest again.
 
-If an approved item's content hash no longer appears among the surviving items — merged into another bullet, resolved, or dropped as duplicate/superseded — call `refine.mjs` with `type: "supersede"` (old hash) followed by `type: "purge"` (same hash) in the same call, so the obsolete approved record is retired and removed in one auditable step. Never call `purge` alone on an approved hash; `supersede` must run first in the same batch.
+If an approved item's content hash no longer appears among the surviving items — merged into another bullet, resolved, or dropped as duplicate/superseded — call `refine.mjs` with `type: "supersede"` (old hash) followed by `type: "purge"` (same hash) in the same `actions` array, so the obsolete approved record is retired and removed in one auditable step. Never call `purge` alone on an approved hash; `supersede` must come first in the same array.
 
 If no semantic runtime is configured, mark `unavailable`. If a configured runtime fails, mark `pending` and report the failure while preserving the rewritten digest.
 

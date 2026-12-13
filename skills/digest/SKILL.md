@@ -81,11 +81,11 @@ Omit command minutiae, superseded actions, transient narration, and proposals th
 Every retained bullet must include machine-readable metadata and human-readable provenance in compact form, for example:
 
 ```markdown
-<!-- digest:item id=decision-shared-adapter source=memory/2026-08-23-topic-memory.md#session-2026-08-23T14-20 hash=... sync=candidate -->
-- Decision: use the shared adapter, because both runtimes consume the same contract. Source: `memory/2026-08-23-topic-memory.md#session-2026-08-23T14-20`.
+<!-- digest:item id=decision-shared-adapter source=memory/2026-08-23-topic-memory.md#session-2026-08-23T14-20-05Z hash=... sync=candidate -->
+- Decision: use the shared adapter, because both runtimes consume the same contract. Source: `memory/2026-08-23-topic-memory.md#session-2026-08-23T14-20-05Z`.
 ```
 
-The `hash` is the SHA-256 content hash used by the semantic runtime. Do not invent a source reference. If only the session supports a fact, use the daily file and its stable session ID.
+A source reference is `memory/<file>#session-<ID>`, where `<ID>` is the `memory:session` ID with every `:` replaced by `-`, keeping any `-n` suffix; section references follow the same rule as `digest#section-<ID>`. The `hash` is the lowercase hex SHA-256 of the exact UTF-8 bullet text without the leading `- ` and without the trailing `` Source: `...`. `` suffix — the same string later sent as `content` to the semantic core, so a hash computed while the core is unavailable still matches. Do not invent a source reference. If only the session supports a fact, use the daily file and its stable session ID.
 
 Item IDs are stable within the digest: preserve an existing ID when its knowledge survives with updated wording, and create a new collision-free ID for new knowledge. A changed item keeps its ID and receives a new content hash.
 
@@ -134,6 +134,8 @@ Update only the state and `digest:sync` markers, preserving any existing refine 
 ## 4. Optional semantic candidate sync
 
 Before semantic synchronization, ask the user whether an environment variable for the semantic core is configured and ask for its exact name. Resolve that name as `{semantic-env-var}` and, when it is set, send each new knowledge bullet to its trusted `ingest.mjs` as `candidate`. Use `jq -n --arg` for every dynamic value; never interpolate bullet text into a JSON literal. Use `{memory-path}/vectors.db` as `dbPath`, and use a granular `sourceRef` such as `memory/file#session-ID`.
+
+`ingest.mjs` reads `{"dbPath": "...", "blocks": [{"content": "...", "sourceRef": "...", "scope": "..."}]}` from stdin, where `content` is the exact string the item's `hash` was computed from. It writes `{"results": [{"content_hash": "...", "inserted": true}]}` to stdout, one result per block, in order. `inserted: false` without `error` means the record already exists. A result with `error` is a failure.
 
 If the user has no such variable, or `{semantic-env-var}` is unset, do not guess a path or execute a local default. Complete the digest and warn that semantic synchronization was unavailable because the required environment variable is not configured. Keep locally computed hashes in `digest:sync pending=...` so a later configured run can retry them. The semantic step is best-effort. A configured runtime failure, missing Ollama, timeout, malformed response, or failed insert must never erase the digest result. Keep returned hashes in the same marker and retry them on the next run, even when no new daily source exists. Set `synced` only when every submitted bullet returned a successful result.
 

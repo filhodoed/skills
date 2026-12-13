@@ -4,6 +4,21 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `digest-refine`: `semantic-core.md` documents the stdin/stdout contract of the semantic core (`ingest.mjs`, `refine.mjs`), which the skills named but never specified.
+
+### Fixed
+
+- `digest`, `digest-refine`: the content hash had no defined input, so a hash computed locally could differ from the one the core stored and `update`/`supersede`/`purge` would silently miss the record. It is now the SHA-256 of the bullet text without the leading `- ` and the trailing `Source:` suffix — the exact `content` sent to the core.
+- `digest`: source references now have one rule — the session or section ID with every `:` replaced by `-` — and the example no longer truncates the seconds.
+- `digest-refine`: `supersede` then `purge` is specified as one ordered `actions` array instead of an ambiguous "same call".
+- `memory`: the timestamp format no longer refers to the Compass convention, which a standalone `memory` install cannot see.
+- `mof`: `visualization.md` no longer asks the agent to run the shell regression test, whose path only exists in a clone of this repository and which validates the shell, not the generated report.
+- `mof`: the README described Responsibility focus, replaced by Function focus in 0.12.0, and suggested installing from the `dev` branch.
+- `digest-refine`: the README still described reporting supersession instead of the supersede-and-purge behavior from 0.13.0, and repeated its pipeline summary twice.
+- Marketplace description now lists the memory pipeline skills, and the repository tree no longer lists internal `.specs/` files.
+
 ## [0.14.0] - 2026-09-07
 
 ### Added

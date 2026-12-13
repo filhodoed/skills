@@ -103,7 +103,7 @@ For a new file:
 - Unresolved item, blocker, and next physical action. Evidence: `path`, test, command result, commit, or `session`.
 ```
 
-For an existing file, append only one new `memory:session` marker and one `## Session HH:MM — ...` section. Capture the timestamp once in UTC using the Compass convention, `YYYY-MM-DDTHH:MM:SSZ`, and derive the ID from it; if that ID already exists, add the next numeric suffix. Never reuse an existing ID. Omit empty sections, including `Commits today` when no relevant commit exists. Do not add a `Discussed` section. Keep facts compact enough for the digest stage to distinguish durable decisions, state changes, learnings, and open actions.
+For an existing file, append only one new `memory:session` marker and one `## Session HH:MM — ...` section. Capture the timestamp once in UTC as ISO 8601, `YYYY-MM-DDTHH:MM:SSZ`, and derive the ID from it; if that ID already exists, add the next numeric suffix. Never reuse an existing ID. Omit empty sections, including `Commits today` when no relevant commit exists. Do not add a `Discussed` section. Keep facts compact enough for the digest stage to distinguish durable decisions, state changes, learnings, and open actions.
 
 Before writing, scan the proposed content for secrets and sensitive personal data. Do not copy, echo, or paraphrase credentials, tokens, private keys, passwords, health data, financial data, or identity data. Replace a necessary reference with a generic label such as `[redacted credential]`. Prefer repository-relative paths and omit unrelated machine paths.
 

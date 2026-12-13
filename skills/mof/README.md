@@ -25,7 +25,7 @@ The MoF helps answer questions such as:
 | --- | --- | --- |
 | **Map** | There is no MoF, the map is stale, or a change landed | Incrementally discovers domains, responsibilities, functions, relationships, entities, events, impact rules, and cross-cutting rules. |
 | **Query** | A change touches logic, contracts, or behavior | Reads `mof_meta` and `impact_index` first, opens only the source sections needed to complete traversal, verifies freshness, calculates the impact radius, and reports evidence paths before details. |
-| **Visualize** | A professional needs a human investigation report, or a SOLID checkup | Generates `docs/MOF.html`, a dependency-free technical workbench with section navigation, global search, Responsibility focus, cross-section references, local filters, and print styles. |
+| **Visualize** | A professional needs a human investigation report, or a SOLID checkup | Generates `docs/MOF.html`, a dependency-free technical workbench with section navigation, global search, persistent Function focus, A/B/C drilldown, and print styles. |
 
 Cosmetic changes such as formatting, comments, or documentation typos can skip Query.
 
@@ -97,12 +97,6 @@ npx skills add filhodoed/skills --skill mof --agent claude-code --agent codex --
 
 Use `--agent gemini-cli` when that target is available in the installed `skills` CLI. Use `--yes` for non-interactive installation.
 
-To install the current development branch before it reaches the default branch:
-
-```bash
-npx skills add https://github.com/filhodoed/skills/tree/dev/skills/mof --skill mof --agent codex --global --yes
-```
-
 Manual fallback: copy or link this directory to the target agent's skills directory. The `npx skills` installer can support additional agents beyond the three documented here.
 
 ## Reliable activation
@@ -130,7 +124,7 @@ The MoF is maintained as a portable skill with evidence-based freshness checks, 
 
 The report uses only HTML, CSS, and small local JavaScript. It does not require a database, server, Mermaid, CDN, or network access. `docs/MOF.md` remains the only source of truth.
 
-Validate the report shell and its filter regressions with:
+Maintainers validate the report shell and its filter regressions from a clone of this repository with:
 
 ```bash
 node skills/mof/test-mof-shell.mjs

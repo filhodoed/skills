@@ -79,16 +79,11 @@ For a project-local installation, copy the skill's directory to the agent's proj
 │   │   └── README.md
 │   └── digest-refine/
 │       ├── SKILL.md
-│       └── README.md
+│       ├── README.md
+│       └── semantic-core.md
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json
-├── .specs/
-│   └── features/
-│       └── mof-portability-and-report/
-│           ├── spec.md
-│           ├── tasks.md
-│           └── validation.md
 ├── CHANGELOG.md
 └── LICENSE
 ```

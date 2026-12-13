@@ -11,10 +11,6 @@ daily facts     durable view    curation          approved retrieval
 
 Use it periodically, not after every session. It is valuable once the digest contains repeated decisions, resolved actions, or administrative noise.
 
-## Complete cycle
-
-`memory` records facts, `digest` consolidates them, and this skill curates the digest and promotes only the surviving durable items to approved semantic retrieval. Run it after `digest`, periodically rather than after every session.
-
 ## What it does
 
 - fuses semantically repeated knowledge;
@@ -52,7 +48,7 @@ Before semantic synchronization, ask whether the user has an environment variabl
 
 ## Mounting the semantic core
 
-The core is any trusted runtime directory exposed through the variable name supplied by the user, with `ingest.mjs` and `refine.mjs` implementing candidate ingestion plus approved promotion or update, and `query-semantic.mjs` serving approved retrieval. The skill uses `{memory-path}/vectors.db`, retries pending hashes, updates an existing approved record when the same source changed, and reports supersession when an approved item disappeared. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
+The core is any trusted runtime directory exposed through the variable name supplied by the user, with `ingest.mjs` and `refine.mjs` implementing candidate ingestion plus approved promotion or update, and `query-semantic.mjs` serving approved retrieval. The skill uses `{memory-path}/vectors.db`, retries pending hashes, updates an existing approved record when the same source changed, and supersedes then purges an approved record whose item disappeared from the digest. The exact stdin/stdout contract, content-hash rule, and source-reference format are in [`semantic-core.md`](semantic-core.md). This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
 
 ## Portability
 
