@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-13
+
 ### Added
 
 - `digest-refine`: `semantic-core.md` documents the stdin/stdout contract of the semantic core (`ingest.mjs`, `refine.mjs`), which the skills named but never specified.
