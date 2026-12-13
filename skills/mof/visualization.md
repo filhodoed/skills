@@ -91,10 +91,4 @@ After writing `docs/MOF.html`, verify that the generated file contains:
 - no external `<script src>`, CDN, Mermaid, network URL, or unresolved `{{...}}` marker;
 - all generated values escaped before insertion.
 
-Run the structural shell regression:
-
-```bash
-node skills/mof/test-mof-shell.mjs
-```
-
 The report is an optional projection for people. It does not replace Query or the global `impact_index`.

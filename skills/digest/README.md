@@ -48,7 +48,7 @@ The skill resolves `memory/` from the runtime target or an explicit project inst
 
 ## Mounting the semantic core
 
-The core is any trusted runtime directory exposed through the variable name supplied by the user, with the CLI contract `ingest.mjs` for `candidate` records, `refine.mjs` for promotion or update to `approved`, and `query-semantic.mjs` for approved retrieval. The target database is `{memory-path}/vectors.db`; embedding or runtime failures remain `pending` for retry. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
+The core is any trusted runtime directory exposed through the variable name supplied by the user, with the CLI contract `ingest.mjs` for `candidate` records, `refine.mjs` for promotion or update to `approved`, and `query-semantic.mjs` for approved retrieval. The full contract is in [`digest-refine/semantic-core.md`](../digest-refine/semantic-core.md). The target database is `{memory-path}/vectors.db`; embedding or runtime failures remain `pending` for retry. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
 
 ## License
 
