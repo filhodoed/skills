@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- `digest`, `digest-refine`: the semantic core is located by the fixed environment variable `SEMANTIC_CORE_HOME`, set once at install time, instead of asking the user for a variable name on every run.
+
 ## [0.14.1] - 2026-12-13
 
 ### Added
