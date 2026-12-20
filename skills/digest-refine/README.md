@@ -44,11 +44,11 @@ Curate the durable knowledge and update semantic memory.
 
 The canonical digest is rewritten as a whole document, so the skill asks for approval before that mutation. An explicit test copy can be refined directly. Daily memory files remain untouched.
 
-Before semantic synchronization, ask whether the user has an environment variable for the semantic core and ask for its exact name, then read that variable at runtime. Never assume or suggest a machine-specific variable name or path. If none exists, the digest can still be refined, but the skill warns that vector synchronization is unavailable.
+The semantic core is located by `SEMANTIC_CORE_HOME`, set once when the core is installed; the skill never asks for the variable name and never guesses a path. If it is unset, the digest can still be refined, but the skill warns that vector synchronization is unavailable.
 
 ## Mounting the semantic core
 
-The core is any trusted runtime directory exposed through the variable name supplied by the user, with `ingest.mjs` and `refine.mjs` implementing candidate ingestion plus approved promotion or update, and `query-semantic.mjs` serving approved retrieval. The skill uses `{memory-path}/vectors.db`, retries pending hashes, updates an existing approved record when the same source changed, and supersedes then purges an approved record whose item disappeared from the digest. The exact stdin/stdout contract, content-hash rule, and source-reference format are in [`semantic-core.md`](semantic-core.md). This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
+The core is any trusted runtime directory exposed through `SEMANTIC_CORE_HOME`, with `ingest.mjs` and `refine.mjs` implementing candidate ingestion plus approved promotion or update, and `query-semantic.mjs` serving approved retrieval. The skill uses `{memory-path}/vectors.db`, retries pending hashes, updates an existing approved record when the same source changed, and supersedes then purges an approved record whose item disappeared from the digest. The exact stdin/stdout contract, content-hash rule, and source-reference format are in [`semantic-core.md`](semantic-core.md). This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
 
 ## Portability
 

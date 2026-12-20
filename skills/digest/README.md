@@ -44,11 +44,11 @@ Consolidate the daily records since the last digest.
 
 ## Portability
 
-The skill resolves `memory/` from the runtime target or an explicit project instruction. It does not depend on Claude Code commands, a workspace provider, or a personal directory layout. Before semantic synchronization, ask whether the user has an environment variable for the semantic core and ask for its exact name, then read that variable at runtime. Never assume or suggest a machine-specific variable name or path; if none exists, warn that candidate synchronization is unavailable and continue with the digest.
+The skill resolves `memory/` from the runtime target or an explicit project instruction. It does not depend on Claude Code commands, a workspace provider, or a personal directory layout. The semantic core is located by `SEMANTIC_CORE_HOME`, set once when the core is installed; the skill never asks for the variable name and never guesses a path. If it is unset, warn that candidate synchronization is unavailable and continue with the digest.
 
 ## Mounting the semantic core
 
-The core is any trusted runtime directory exposed through the variable name supplied by the user, with the CLI contract `ingest.mjs` for `candidate` records, `refine.mjs` for promotion or update to `approved`, and `query-semantic.mjs` for approved retrieval. The full contract is in [`digest-refine/semantic-core.md`](../digest-refine/semantic-core.md). The target database is `{memory-path}/vectors.db`; embedding or runtime failures remain `pending` for retry. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
+The core is any trusted runtime directory exposed through `SEMANTIC_CORE_HOME`, with the CLI contract `ingest.mjs` for `candidate` records, `refine.mjs` for promotion or update to `approved`, and `query-semantic.mjs` for approved retrieval. The full contract is in [`digest-refine/semantic-core.md`](../digest-refine/semantic-core.md). The target database is `{memory-path}/vectors.db`; embedding or runtime failures remain `pending` for retry. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
 
 ## License
 

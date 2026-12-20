@@ -23,7 +23,7 @@ Memory does not perform the later stages, and it does not write to the digest or
 
 The complete cycle is `memory` → `digest` → `digest-refine`: daily facts become a sourced digest, then durable knowledge is curated and promoted to approved semantic retrieval. `memory` only records the first stage, so run `digest` after new daily records and `digest-refine` periodically after consolidation has accumulated.
 
-The semantic core is optional to this stage and is mounted by the downstream skills through a user-configured environment variable. The user must provide the variable name; the public skills do not assume a name, provider, model, endpoint, or filesystem path.
+The semantic core is optional to this stage and is mounted by the downstream skills through the `SEMANTIC_CORE_HOME` environment variable, set once when the core is installed. The public skills do not assume a provider, model, endpoint, or filesystem path.
 
 ## What it does not do
 
