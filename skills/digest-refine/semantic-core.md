@@ -1,6 +1,6 @@
 # Semantic core contract
 
-The CLI contract `digest-refine` expects from the semantic core it reaches through `{semantic-env-var}`. The core is not bundled with this repository; any runtime that honors this contract works.
+The CLI contract `digest-refine` expects from the semantic core it reaches through `SEMANTIC_CORE_HOME`, the directory holding `ingest.mjs`, `refine.mjs` and `query-semantic.mjs`. Set it once, when the core is installed (for example in the agent's environment settings). The core is not bundled with this repository; any runtime that honors this contract works.
 
 Every script reads one JSON object from stdin and writes one JSON object to stdout. Build every input with `jq -n --arg`; never interpolate digest text into a JSON literal.
 
