@@ -37,8 +37,8 @@ Success requires all of these conditions:
 - exactly one `YYYY-MM-DD-<slug>-memory.md` exists in `{memory-path}` for `TODAY`;
 - that file was created or received exactly one new session section;
 - previous entries remain in their original order and bytes;
-- every recorded item is a session fact, a decision supported by the session, or an explicitly open action;
-- every `Done`, `Decisions`, and `Open` bullet has `Evidence: ...`, using a file, test, command result, commit, or `Evidence: session`;
+- every recorded item is a session fact, a decision or learning supported by the session, or an explicitly open action;
+- every `Done`, `Decisions`, `Learnings`, and `Open` bullet has `Evidence: ...`, using a file, test, command result, commit, or `Evidence: session`;
 - every session has a stable `memory:session` ID for downstream provenance;
 - secrets and sensitive personal data were excluded;
 - verification passed before reporting success.
@@ -51,6 +51,7 @@ Read the conversation and classify material before writing:
 
 - **Done**: work, tests, findings, resolutions, and decisions actually completed, with evidence;
 - **Decisions**: choices made, with reason and evidence or constraint;
+- **Learnings**: what the session showed that was not expected, its cause, and what to do next time; when a `Done` item taught something, state the lesson here instead of leaving it implied there;
 - **Open**: unresolved item, blocker, and next physical action, with evidence or `Evidence: session`;
 - **Discussed**: proposals not applied, which stay out of the record unless a rejected alternative explains a recorded decision.
 
@@ -94,6 +95,9 @@ For a new file:
 
 **Decisions**:
 - Decision. Reason. Evidence: `path`, test, command result, commit, constraint, or `session`.
+
+**Learnings**:
+- What to do or avoid next time. Cause. Evidence: `path`, test, command result, commit, or `session`.
 
 **Commits today**:
 - `hash` HH:MM message.
