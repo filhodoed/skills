@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `memory`: optional `Learnings` section, so a lesson no longer has to be inferred from completed work.
+- `digest`: new items lead with the lesson and skip what the instruction files already say. Valid existing items are never reworded or dropped only to shorten the digest, because that loses answers in retrieval.
+- `digest`: validity check against instruction files and file existence on every run, even with no new session.
+- `digest`: `digest-legacy.md` preserves the original of any `digest#...` item, which has no daily record, before it is changed or removed.
+
 ## [1.0.0] - 2026-12-20
 
 ### Changed

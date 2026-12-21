@@ -5,7 +5,7 @@ Memory records factual project-session outcomes in one append-only daily file, t
 ## What it does
 
 - creates one `YYYY-MM-DD-<slug>-memory.md` file for the day, or appends to the existing file;
-- separates completed work, decisions, and open actions, while keeping unapplied discussion out;
+- separates completed work, decisions, learnings, and open actions, while keeping unapplied discussion out;
 - gives every session a stable ID for digest provenance and retry;
 - includes relevant commits made that day when a Git repository is available;
 - verifies the file, entry count, daily uniqueness, and append-only behavior;
@@ -13,7 +13,7 @@ Memory records factual project-session outcomes in one append-only daily file, t
 
 ## Two steps
 
-1. `memory` records daily facts, decisions, evidence, and open actions;
+1. `memory` records daily facts, decisions, learnings, evidence, and open actions;
 2. [`digest`](../digest/README.md) curates them into one short digest and optionally syncs it to semantic memory.
 
 ## What it does not do

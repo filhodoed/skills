@@ -10,12 +10,15 @@ daily facts     curated view    semantic retrieval
 ## What it does
 
 - processes only sessions not yet in the digest;
-- keeps decisions, durable state, learnings, and open actions;
+- keeps decisions, durable state, learnings, and open actions, with the lesson first;
+- corrects or removes items that are outdated or already in the project's instruction files;
+- never rewords a valid item only to shorten it, because retrieval depends on the wording;
 - merges repeats and removes resolved actions in the same pass;
 - leaves unaffected items untouched, with stable IDs, hashes, and sources;
+- archives items with no daily record in `memory/digest-legacy.md` before changing them;
 - promotes the surviving items to semantic memory and retries earlier failures.
 
-It never edits daily records, checks the project against external truth, or performs Git operations.
+It never edits daily records, audits the code, or performs Git operations.
 
 ## Typical prompts
 
