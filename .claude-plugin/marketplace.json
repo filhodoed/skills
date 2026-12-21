@@ -9,15 +9,15 @@
     {
       "name": "filhodoed-skills",
       "source": "./",
-      "description": "Public agent skills — mof: Map of Functions, a living map of a system's functions, dependencies, and blast radius that agents consult before changing code; compass: audits project documentation against real evidence; memory, digest, and digest-refine: a staged pipeline from daily session records to approved semantic knowledge.",
+      "description": "Public agent skills — mof: Map of Functions, a living map of a system's functions, dependencies, and blast radius that agents consult before changing code; memory and digest: daily session records curated into one short, current project memory.",
       "category": "engineering",
       "keywords": [
         "map-of-functions",
         "blast-radius",
         "impact-analysis",
         "architecture",
-        "documentation",
-        "documentation-audit"
+        "session-memory",
+        "memory-digest"
       ]
     }
   ]

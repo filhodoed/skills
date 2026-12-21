@@ -1,29 +1,20 @@
 # memory — daily session record
 
-Memory records factual project-session outcomes in one append-only daily file, the first stage of a pipeline that later consolidates and curates durable knowledge.
+Memory records factual project-session outcomes in one append-only daily file, the source that `digest` later consolidates.
 
 ## What it does
 
 - creates one `YYYY-MM-DD-<slug>-memory.md` file for the day, or appends to the existing file;
 - separates completed work, decisions, and open actions, while keeping unapplied discussion out;
-- gives every session a stable ID for digest provenance and semantic retry;
+- gives every session a stable ID for digest provenance and retry;
 - includes relevant commits made that day when a Git repository is available;
 - verifies the file, entry count, daily uniqueness, and append-only behavior;
 - writes only to the target's documented or explicitly supplied memory directory.
 
-## Staged pipeline
+## Two steps
 
 1. `memory` records daily facts, decisions, evidence, and open actions;
-2. `digest` consolidates daily records into a compact digest;
-3. `digest-refine` curates the digest and promotes approved knowledge to the vector database.
-
-Memory does not perform the later stages, and it does not write to the digest or vector database.
-
-## Complete cycle and semantic core
-
-The complete cycle is `memory` → `digest` → `digest-refine`: daily facts become a sourced digest, then durable knowledge is curated and promoted to approved semantic retrieval. `memory` only records the first stage, so run `digest` after new daily records and `digest-refine` periodically after consolidation has accumulated.
-
-The semantic core is optional to this stage and is mounted by the downstream skills through the `SEMANTIC_CORE_HOME` environment variable, set once when the core is installed. The public skills do not assume a provider, model, endpoint, or filesystem path.
+2. [`digest`](../digest/README.md) curates them into one short digest and optionally syncs it to semantic memory.
 
 ## What it does not do
 

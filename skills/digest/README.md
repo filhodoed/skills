@@ -1,54 +1,39 @@
-# digest — incremental consolidation
+# digest — one short, current project memory
 
-Digest is stage 2 of the memory pipeline. It reads append-only daily memory files and appends a compact, sourced section to `memory/digest.md`.
-
-## Pipeline
+Digest reads the daily files written by [`memory`](../memory/README.md) and keeps a single curated `memory/digest.md`.
 
 ```text
-memory/*.md  →  digest.md  →  digest-refine  →  memory/vectors.db
-daily facts     durable view    curation          approved retrieval
+memory/*.md  →  digest.md  →  memory/vectors.db (optional)
+daily facts     curated view    semantic retrieval
 ```
-
-Use `memory` first, run `digest` when new daily records exist, and run `digest-refine` periodically when repeated sections have accumulated. Digest can submit new bullets as semantic `candidate` records, but it never promotes them.
-
-## Complete cycle
-
-`memory` records facts, `digest` consolidates them with stable source IDs and hashes, and `digest-refine` curates the result and promotes only approved durable knowledge. Run this skill after `memory` and before `digest-refine`.
 
 ## What it does
 
-- processes only new or updated daily memory dates;
+- processes only sessions not yet in the digest;
 - keeps decisions, durable state, learnings, and open actions;
-- appends one section without rewriting previous digest history;
-- keeps source references down to the daily file and session;
-- assigns stable session, section, and item IDs plus content hashes for deduplication and retry;
-- reports whether optional semantic candidate synchronization succeeded, was unavailable, or is pending.
+- merges repeats and removes resolved actions in the same pass;
+- leaves unaffected items untouched, with stable IDs, hashes, and sources;
+- promotes the surviving items to semantic memory and retries earlier failures.
 
-## What it does not do
-
-Digest does not create daily records, rewrite or compress the digest, audit project truth, or promote vector records to `approved`. Those responsibilities belong to `memory`, `digest-refine`, and `compass`, respectively.
+It never edits daily records, checks the project against external truth, or performs Git operations.
 
 ## Typical prompts
-
-```text
-Digest the new memory for this project.
-```
 
 ```text
 Update the project memory digest.
 ```
 
 ```text
-Consolidate the daily records since the last digest.
+Compress the digest and remove resolved items.
 ```
 
-## Portability
+## Upgrading from 0.x
 
-The skill resolves `memory/` from the runtime target or an explicit project instruction. It does not depend on Claude Code commands, a workspace provider, or a personal directory layout. The semantic core is located by `SEMANTIC_CORE_HOME`, set once when the core is installed; the skill never asks for the variable name and never guesses a path. If it is unset, warn that candidate synchronization is unavailable and continue with the digest.
+`digest-refine` is now part of `digest`. Existing digests are converted on the next run, keeping their IDs, sources, and hashes.
 
-## Mounting the semantic core
+## Semantic core
 
-The core is any trusted runtime directory exposed through `SEMANTIC_CORE_HOME`, with the CLI contract `ingest.mjs` for `candidate` records, `refine.mjs` for promotion or update to `approved`, and `query-semantic.mjs` for approved retrieval. The full contract is in [`digest-refine/semantic-core.md`](../digest-refine/semantic-core.md). The target database is `{memory-path}/vectors.db`; embedding or runtime failures remain `pending` for retry. This repository does not bundle, install, or hardcode a provider, model, endpoint, or filesystem path.
+Optional. Set `SEMANTIC_CORE_HOME` once, to a trusted directory that honors the contract in [`semantic-core.md`](semantic-core.md). Without it, the digest still works and the skill warns that semantic sync is unavailable. This repository does not bundle a provider, model, or endpoint.
 
 ## License
 

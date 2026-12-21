@@ -5,17 +5,16 @@ description: Record factual project-session outcomes in one append-only daily me
 
 # Memory
 
-Memory is stage 1 of a staged knowledge pipeline. It preserves session facts so later stages can consolidate and curate them without treating conversation context as permanent memory.
+Memory is the first of two steps. It preserves session facts so `digest` can consolidate them without treating conversation context as permanent memory.
 
 ## Pipeline boundary
 
-The stages have separate ownership:
+The two steps have separate ownership:
 
 1. **Memory** writes daily `YYYY-MM-DD-<slug>-memory.md` records;
-2. **Digest** reads daily records and appends a consolidated `digest.md` section;
-3. **Digest refinement** curates the digest, separates durable knowledge from noise, and promotes approved knowledge to the vector database.
+2. **Digest** curates them into `digest.md` and syncs durable knowledge to the vector database.
 
-Memory never writes `digest.md`, performs embedding or vector ingestion, promotes knowledge, or edits previous daily records. A downstream stage may consume this file; it must not be asked to repair missing facts that were omitted here.
+Memory never writes `digest.md`, performs embedding or vector ingestion, promotes knowledge, or edits previous daily records. `digest` consumes this file; it must not be asked to repair missing facts that were omitted here.
 
 ## Resolve the target
 
@@ -103,7 +102,7 @@ For a new file:
 - Unresolved item, blocker, and next physical action. Evidence: `path`, test, command result, commit, or `session`.
 ```
 
-For an existing file, append only one new `memory:session` marker and one `## Session HH:MM — ...` section. Capture the timestamp once in UTC as ISO 8601, `YYYY-MM-DDTHH:MM:SSZ`, and derive the ID from it; if that ID already exists, add the next numeric suffix. Never reuse an existing ID. Omit empty sections, including `Commits today` when no relevant commit exists. Do not add a `Discussed` section. Keep facts compact enough for the digest stage to distinguish durable decisions, state changes, learnings, and open actions.
+For an existing file, append only one new `memory:session` marker and one `## Session HH:MM — ...` section. Capture the timestamp once in UTC as ISO 8601, `YYYY-MM-DDTHH:MM:SSZ`, and derive the ID from it; if that ID already exists, add the next numeric suffix. Never reuse an existing ID. Omit empty sections, including `Commits today` when no relevant commit exists. Do not add a `Discussed` section. Keep facts compact enough for `digest` to distinguish durable decisions, state changes, learnings, and open actions.
 
 Before writing, scan the proposed content for secrets and sensitive personal data. Do not copy, echo, or paraphrase credentials, tokens, private keys, passwords, health data, financial data, or identity data. Replace a necessary reference with a generic label such as `[redacted credential]`. Prefer repository-relative paths and omit unrelated machine paths.
 
