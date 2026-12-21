@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
 ### Changed
 
 - **Breaking:** `digest` now also curates the digest and promotes knowledge to semantic memory, replacing `digest-refine`. It edits affected items in place instead of appending dated sections. Existing digests are converted on the next run, keeping IDs, sources, and hashes.

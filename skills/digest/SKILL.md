@@ -88,7 +88,12 @@ When it is set, use `{memory-path}/vectors.db` and the contract in [`semantic-co
 
 Suggested confidence: `0.9` for knowledge merged from several sources, `0.8` for other durable items, `0.6` for open actions.
 
-A failure here never undoes the digest. Keep failed hashes in `pending`, including those of failed removals, and retry them on the next run. Set `synced` only when every operation succeeded.
+A failure here never undoes the digest. Keep every failed hash in `pending`; for a failed `update`, keep both the old and the new one. On the next run, read each pending hash against the digest:
+
+- present in an item: ingest and promote it;
+- absent from every item: it is a leftover, so `supersede` and `purge` it.
+
+`changed: false` without `error` is fine on a retry, when the earlier run already got that far. Set `synced` only when nothing is left pending.
 
 ## 5. Verify and report
 
