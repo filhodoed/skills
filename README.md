@@ -6,27 +6,26 @@
 [![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-supported-2563eb)](https://github.com/google-gemini/gemini-cli)
 [![License](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 
-Reusable skills for coding agents, built around clear reasoning, bounded impact analysis, and low-friction adoption in real repositories.
+Reusable skills for coding agents, built around low-friction adoption in real repositories.
 
-> Before changing a function, know who depends on it and what can break. Before starting a session, know what the last one decided.
+> Before starting a session, know what the last one decided.
 
 ## Why this exists
 
-Agents can find files quickly, but two other problems keep costing real time: knowing the blast radius of a change before making it, and carrying what was decided from one session to the next. Each skill here targets one of those gaps with a versioned, human-readable artifact instead of guesswork.
+Agents can find files quickly, but carrying what was decided from one session to the next keeps costing real time. These skills keep that knowledge in a versioned, human-readable artifact instead of guesswork.
 
 ## Included skills
 
 | Skill | Purpose |
 | --- | --- |
-| [mof](skills/mof/README.md) | Map responsibilities, functions, dependencies, entities, events, workflows, impact rules, and technical relationships before a change. |
 | [memory](skills/memory/README.md) | Record factual project or area session outcomes in one append-only daily memory file. |
-| [digest](skills/digest/README.md) | Curate daily memory into one short, sourced digest and optionally sync it to semantic memory. |
+| [digest](skills/digest/README.md) | Curate daily memory into one short, sourced digest that agents read whole. |
 
 Memory takes two steps: `memory` records facts and `digest` curates them. Each skill can be installed independently.
 
 ## Supported agents
 
-Every skill in this repository follows the portable `SKILL.md` format — one file, YAML frontmatter plus plain-language instructions, no agent-specific syntax. Installation and activation are platform-specific, but each skill's method and its contract (the artifact it maintains, or the flow it follows) remain the same everywhere.
+Every skill in this repository follows the portable `SKILL.md` format — one file, YAML frontmatter plus plain-language instructions, no agent-specific syntax. Installation and activation are platform-specific, but each skill's method and the artifact it maintains remain the same everywhere.
 
 | Agent | Target | Project instruction |
 | --- | --- | --- |
@@ -39,14 +38,13 @@ Every skill in this repository follows the portable `SKILL.md` format — one fi
 Install a skill for one or more supported agents:
 
 ```bash
-npx skills add filhodoed/skills --skill mof --agent claude-code --agent codex --global
 npx skills add filhodoed/skills --skill memory --agent claude-code --agent codex --global
 npx skills add filhodoed/skills --skill digest --agent claude-code --agent codex --global
 ```
 
 Use `--agent gemini-cli` when that target is available in the installed `skills` CLI. Use `--yes` for non-interactive installation.
 
-The manual fallback is to copy or link a skill's directory (`skills/mof/`, `skills/memory/`, or `skills/digest/`) into the target agent's skills directory. The `npx skills` installer is maintained separately from this repository and may support more agents than those listed here.
+The manual fallback is to copy or link a skill's directory (`skills/memory/` or `skills/digest/`) into the target agent's skills directory. The `npx skills` installer is maintained separately from this repository and may support more agents than those listed here.
 
 ### Single-skill copy
 
@@ -57,20 +55,12 @@ For a project-local installation, copy the skill's directory to the agent's proj
 ```text
 .
 ├── skills/
-│   ├── mof/
-│   │   ├── SKILL.md
-│   │   ├── README.md
-│   │   ├── mof-template.md
-│   │   ├── visualization.md
-│   │   ├── mof-shell.html
-│   │   └── test-mof-shell.mjs
 │   ├── memory/
 │   │   ├── SKILL.md
 │   │   └── README.md
 │   └── digest/
 │       ├── SKILL.md
-│       ├── README.md
-│       └── semantic-core.md
+│       └── README.md
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json

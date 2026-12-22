@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** `mof`. The map was larger than the code it described and needed constant upkeep; agents find callers and blast radius in the code itself, at the moment of the change.
+- **Breaking:** `digest` no longer syncs to semantic memory, and `semantic-core.md` is gone. In testing, the whole digest in context answered more questions than vector retrieval of a few items. Old `digest:sync` lines and `hash=`/`sync=` attributes are dropped on the next run.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
