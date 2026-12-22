@@ -14,7 +14,7 @@ Memory records factual project-session outcomes in one append-only daily file, t
 ## Two steps
 
 1. `memory` records daily facts, decisions, learnings, evidence, and open actions;
-2. [`digest`](../digest/README.md) curates them into one short digest and optionally syncs it to semantic memory.
+2. [`digest`](../digest/README.md) curates them into one short digest.
 
 ## What it does not do
 

@@ -12,9 +12,9 @@ Memory is the first of two steps. It preserves session facts so `digest` can con
 The two steps have separate ownership:
 
 1. **Memory** writes daily `YYYY-MM-DD-<slug>-memory.md` records;
-2. **Digest** curates them into `digest.md` and syncs durable knowledge to the vector database.
+2. **Digest** curates them into `digest.md`.
 
-Memory never writes `digest.md`, performs embedding or vector ingestion, promotes knowledge, or edits previous daily records. `digest` consumes this file; it must not be asked to repair missing facts that were omitted here.
+Memory never writes `digest.md`, promotes knowledge, or edits previous daily records. `digest` consumes this file; it must not be asked to repair missing facts that were omitted here.
 
 ## Resolve the target
 
@@ -127,4 +127,4 @@ Report the file path, creation or append result, recorded next action, and any G
 
 ## Scope boundaries
 
-Memory writes only the target daily file inside `{memory-path}`. It does not update a digest, project context, agent instructions, navigation map, changelog, vector database, or Git history, and it does not commit, push, pull, checkout, or stash.
+Memory writes only the target daily file inside `{memory-path}`. It does not update a digest, project context, agent instructions, navigation map, changelog, or Git history, and it does not commit, push, pull, checkout, or stash.

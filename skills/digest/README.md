@@ -3,8 +3,8 @@
 Digest reads the daily files written by [`memory`](../memory/README.md) and keeps a single curated `memory/digest.md`.
 
 ```text
-memory/*.md  →  digest.md  →  memory/vectors.db (optional)
-daily facts     curated view    semantic retrieval
+memory/*.md  →  digest.md
+daily facts     curated view, read whole at session start
 ```
 
 ## What it does
@@ -12,11 +12,10 @@ daily facts     curated view    semantic retrieval
 - processes only sessions not yet in the digest;
 - keeps decisions, durable state, learnings, and open actions, with the lesson first;
 - corrects or removes items that are outdated or already in the project's instruction files;
-- never rewords a valid item only to shorten it, because retrieval depends on the wording;
+- never rewords a valid item only to shorten it, because that loses answers;
 - merges repeats and removes resolved actions in the same pass;
-- leaves unaffected items untouched, with stable IDs, hashes, and sources;
+- leaves unaffected items untouched, with stable IDs and sources;
 - archives items with no daily record in `memory/digest-legacy.md` before changing them;
-- promotes the surviving items to semantic memory and retries earlier failures.
 
 It never edits daily records, audits the code, or performs Git operations.
 
@@ -32,11 +31,11 @@ Compress the digest and remove resolved items.
 
 ## Upgrading from 0.x
 
-`digest-refine` is now part of `digest`. Existing digests are converted on the next run, keeping their IDs, sources, and hashes.
+`digest-refine` is now part of `digest`. Existing digests are converted on the next run, keeping their IDs and sources.
 
-## Semantic core
+## Loading the digest
 
-Optional. Set `SEMANTIC_CORE_HOME` once, to a trusted directory that honors the contract in [`semantic-core.md`](semantic-core.md). Without it, the digest still works and the skill warns that semantic sync is unavailable. This repository does not bundle a provider, model, or endpoint.
+The digest works best read whole. Import it from the agent instruction file, for example `@memory/digest.md` in `CLAUDE.md`. Retrieving only a few items by similarity answered fewer questions in testing than reading the whole file.
 
 ## License
 
