@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
 ### Removed
 
 - **Breaking:** `mof`. The map was larger than the code it described and needed constant upkeep; agents find callers and blast radius in the code itself, at the moment of the change.
