@@ -18,10 +18,7 @@ Agents can find files quickly, but carrying what was decided from one session to
 
 | Skill | Purpose |
 | --- | --- |
-| [memory](skills/memory/README.md) | Record factual project or area session outcomes in one append-only daily memory file. |
-| [digest](skills/digest/README.md) | Curate daily memory into one short, sourced digest that agents read whole. |
-
-Memory takes two steps: `memory` records facts and `digest` curates them. Each skill can be installed independently.
+| [memo](skills/memo/README.md) | Keep project memory as one file per durable fact, with a short index agents load at session start. |
 
 ## Supported agents
 
@@ -38,13 +35,12 @@ Every skill in this repository follows the portable `SKILL.md` format — one fi
 Install a skill for one or more supported agents:
 
 ```bash
-npx skills add filhodoed/skills --skill memory --agent claude-code --agent codex --global
-npx skills add filhodoed/skills --skill digest --agent claude-code --agent codex --global
+npx skills add filhodoed/skills --skill memo --agent claude-code --agent codex --global
 ```
 
 Use `--agent gemini-cli` when that target is available in the installed `skills` CLI. Use `--yes` for non-interactive installation.
 
-The manual fallback is to copy or link a skill's directory (`skills/memory/` or `skills/digest/`) into the target agent's skills directory. The `npx skills` installer is maintained separately from this repository and may support more agents than those listed here.
+The manual fallback is to copy or link a skill's directory (`skills/memo/`) into the target agent's skills directory. The `npx skills` installer is maintained separately from this repository and may support more agents than those listed here.
 
 ### Single-skill copy
 
@@ -55,10 +51,7 @@ For a project-local installation, copy the skill's directory to the agent's proj
 ```text
 .
 ├── skills/
-│   ├── memory/
-│   │   ├── SKILL.md
-│   │   └── README.md
-│   └── digest/
+│   └── memo/
 │       ├── SKILL.md
 │       └── README.md
 ├── .claude-plugin/
