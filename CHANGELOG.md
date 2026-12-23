@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-23
+
 ### Changed
 
 - **Breaking:** `memory` is renamed `memo`, to avoid confusion with the agent's built-in memory. Install with `--skill memo`.
