@@ -9,11 +9,11 @@
     {
       "name": "filhodoed-skills",
       "source": "./",
-      "description": "Public agent skills — memory and digest: daily session records curated into one short, current project memory.",
+      "description": "Public agent skills — memo: project memory as one file per durable fact, with a short index.",
       "category": "engineering",
       "keywords": [
         "session-memory",
-        "memory-digest"
+        "fact-memory"
       ]
     }
   ]

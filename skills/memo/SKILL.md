@@ -1,0 +1,87 @@
+---
+name: memo
+description: Keep project memory as one file per durable fact, plus a one-line-per-fact index that agents load at session start. Use for explicit save-memory requests or session closeout.
+---
+
+# Memo
+
+Memo keeps what a project decided and learned as small fact files, each holding one fact, and a short index, `MEMO.md`, that agents read at the start of a session. It records nothing as a session log: a fact either earns a file or it is not kept.
+
+## Resolve the target
+
+Set `target-root` to the runtime `cwd`, unless the user supplies another project or area path. Identify the target from the request and current context. If more than one target is plausible, ask before writing.
+
+Resolve `{memory-path}` in this order:
+
+1. an explicit path supplied by the user;
+2. an exact memory path declared in `AGENTS.md` or `CLAUDE.md` at `target-root`;
+3. `{target-root}/memory/`.
+
+Read only the instruction files at `target-root` and an exact file they explicitly point to. Do not recursively search the workspace or select a sibling directory by convention. If the allowed sources conflict, stop and ask which path is canonical. If `{memory-path}` does not exist, create it and report that.
+
+## What becomes a fact
+
+Read the session and keep only what a future session needs and cannot get elsewhere:
+
+- **project**: a decision, its reason, and the constraint behind it; the state of ongoing work;
+- **feedback**: how the user wants the work done, corrections and confirmed approaches, with the reason;
+- **user**: who the user is when it changes how the work is done;
+- **reference**: a pointer to an external resource (URL, dashboard, ticket).
+
+Never keep:
+
+- what Git history, an ADR, the code, or the instruction files already record;
+- a step-by-step account of what happened in the session;
+- trivia that matters to one session only, or a decision with no future consequence;
+- a proposal or plan that was not applied, presented as fact;
+- secrets and sensitive personal data. Replace a needed reference with a generic label such as `[redacted credential]`.
+
+Convert relative dates to absolute dates. Prefer repository-relative paths.
+
+## Write the facts
+
+Each fact is one file, `{memory-path}/{type}_{slug}.md`, with a 2–5 word kebab-case slug:
+
+```markdown
+---
+name: <slug>
+description: <one-line summary, used to decide relevance>
+metadata:
+  type: user | feedback | project | reference
+---
+
+<the fact; for project and feedback, follow with **Why:** and **How to apply:** lines>
+```
+
+Link related facts with `[[slug]]`.
+
+Before creating a file, read the index and check for a fact that already covers the subject. Update that file instead of creating a duplicate. When a fact is no longer true, update it or delete its file. Writing is automatic: do not ask for approval, report what changed.
+
+## State and next action
+
+`{memory-path}/project_current-state.md` holds where the work stands and the next physical action. Rewrite it at closeout; it is the one fact that always reflects only the latest session. Omit it for a target with no ongoing work.
+
+## The index
+
+`{memory-path}/MEMO.md` has one line per fact, no frontmatter and no fact content:
+
+```markdown
+- [Title](project_some-decision.md) — short hook
+```
+
+Add, update, or remove the line in the same step as the fact file. Keep the index short: it is loaded whole at session start.
+
+## Verify
+
+After writing, check that:
+
+1. every fact file has valid frontmatter with `name`, `description`, and `metadata.type`;
+2. every fact file has exactly one line in `MEMO.md`, and every line points to an existing file;
+3. no two files cover the same fact;
+4. only files inside `{memory-path}` were modified.
+
+If a check fails, fix it before reporting. Report the files created, updated, and deleted, and the recorded next action.
+
+## Scope boundaries
+
+Memo writes only inside `{memory-path}`. It does not update project context, agent instructions, changelogs, or Git history, and it does not commit, push, pull, checkout, or stash.

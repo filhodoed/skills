@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `memory` is renamed `memo`, to avoid confusion with the agent's built-in memory. Install with `--skill memo`.
+- **Breaking:** `memo` keeps one file per durable fact, typed `user`, `feedback`, `project`, or `reference`, plus a one-line-per-fact index, `MEMO.md`, loaded at session start. It updates or deletes an existing fact instead of duplicating it, and writes without asking for approval. Where the work stands lives in `project_current-state.md`.
+
+### Removed
+
+- **Breaking:** the append-only daily memory files. A session log kept facts nobody read again; a fact now earns a file or is not kept.
+- **Breaking:** `digest`. Consolidating every session in bulk promoted low-value items and grew a digest that cost thousands of tokens in every session.
+
 ## [2.0.0] - 2026-12-22
 
 ### Removed

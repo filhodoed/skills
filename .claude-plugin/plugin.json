@@ -1,7 +1,7 @@
 {
   "name": "filhodoed-skills",
   "version": "2.0.0",
-  "description": "Edson Junior's portable Agent Skills for Claude Code, Codex, and Gemini CLI — a two-step project memory.",
+  "description": "Edson Junior's portable Agent Skills for Claude Code, Codex, and Gemini CLI — project memory as separate facts.",
   "author": {
     "name": "Edson Junior",
     "url": "https://github.com/filhodoed"
@@ -10,10 +10,9 @@
   "license": "MIT",
   "keywords": [
     "session-memory",
-    "memory-digest"
+    "fact-memory"
   ],
   "skills": [
-    "./skills/memory",
-    "./skills/digest"
+    "./skills/memo"
   ]
 }
