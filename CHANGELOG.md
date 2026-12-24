@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `SECURITY.md`, and a contact email (`contato@redcircuit.com.br`) in the plugin and marketplace manifests.
+
 ## [3.0.0] - 2026-12-23
 
 ### Changed
