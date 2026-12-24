@@ -4,6 +4,7 @@
   "description": "Edson Junior's portable Agent Skills for Claude Code, Codex, and Gemini CLI — project memory as separate facts.",
   "author": {
     "name": "Edson Junior",
+    "email": "contato@redcircuit.com.br",
     "url": "https://github.com/filhodoed"
   },
   "repository": "https://github.com/filhodoed/skills",
