@@ -1,0 +1,51 @@
+name: CI
+
+# "CI (portão)" é o check obrigatório da proteção de branch e roda em todo PR.
+# Ajuste o job `check` à stack do repositório; mantenha o portão no fim.
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck e testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      # Repositório sem package.json (ainda sem código) passa sem rodar nada.
+      - name: Lint, typecheck e testes
+        run: |
+          if [ ! -f package.json ]; then echo "Sem package.json: nada a checar."; exit 0; fi
+          npm ci
+          npm run lint --if-present
+          npm run typecheck --if-present
+          npm test --if-present
+
+  portao:
+    name: CI (portão)
+    needs: [check]
+    # always(): sem isso, um job falho faria o portão ser pulado, e pulado conta como sucesso.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir os jobs
+        env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Resultados: $RESULTADOS"
+          for r in $RESULTADOS; do
+            case "$r" in
+              success|skipped) ;;
+              *) echo "Algum job terminou como $r."; exit 1 ;;
+            esac
+          done
