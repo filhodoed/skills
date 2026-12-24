@@ -9,6 +9,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `SECURITY.md`, and a contact email (`contato@redcircuit.com.br`) in the plugin and marketplace manifests.
 - README: how to install as a Claude Code plugin.
 - CI: Semgrep and Gitleaks on pull requests and on pushes to `dev` and `main`.
+- CI: the standard `ci.yml` from the repository template, ending in the `CI (portão)` job.
 
 ## [3.0.0] - 2026-12-23
 
