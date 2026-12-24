@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `SECURITY.md`, and a contact email (`contato@redcircuit.com.br`) in the plugin and marketplace manifests.
+- README: how to install as a Claude Code plugin.
 
 ## [3.0.0] - 2026-12-23
 
