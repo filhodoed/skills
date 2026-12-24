@@ -32,6 +32,17 @@ Every skill in this repository follows the portable `SKILL.md` format — one fi
 
 ## Installation
 
+### Claude Code plugin
+
+The repository is also a Claude Code plugin marketplace (`.claude-plugin/`):
+
+```text
+/plugin marketplace add filhodoed/skills
+/plugin install filhodoed-skills@filhodoed
+```
+
+### Skills CLI
+
 Install a skill for one or more supported agents:
 
 ```bash
@@ -58,10 +69,11 @@ For a project-local installation, copy the skill's directory to the agent's proj
 │   ├── marketplace.json
 │   └── plugin.json
 ├── CHANGELOG.md
+├── SECURITY.md
 └── LICENSE
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for the release history and the [skill guides](skills/).
+See [CHANGELOG.md](CHANGELOG.md) for the release history and the [skill guides](skills/). To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
