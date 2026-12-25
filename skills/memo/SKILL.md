@@ -9,7 +9,7 @@ Memo keeps what a project decided and learned as small fact files, each holding 
 
 ## Resolve the target
 
-Set `target-root` to the runtime `cwd`, unless the user supplies another project or area path. Identify the target from the request and current context. If more than one target is plausible, ask before writing.
+Set `target-root` to the runtime `cwd`, unless the user supplies another project or area path. Identify the target from the request and current context. If the session worked on several targets, run the whole flow once for each. If it is unclear which target a fact belongs to, ask before writing.
 
 Resolve `{memory-path}` in this order:
 
@@ -59,7 +59,11 @@ Before creating a file, read the index and check for a fact that already covers 
 
 ## State and next action
 
-`{memory-path}/project_current-state.md` holds where the work stands and the next physical action. Rewrite it at closeout; it is the one fact that always reflects only the latest session. Omit it for a target with no ongoing work.
+`{memory-path}/project_current-state.md` holds only what decides the next session: where the work stands, the next physical actions, blockers, and open decisions. Omit it for a target with no ongoing work.
+
+Update it at closeout, after every other fact. Read it again right before writing, because another session may have changed it. Drop what is done, and keep any open next action that this session did not finish.
+
+Backlog and technical debt do not belong there. When no issue tracker already holds them, keep them in `{memory-path}/project_backlog.md`, an ordinary fact that is opened on demand.
 
 ## The index
 
@@ -78,7 +82,8 @@ After writing, check that:
 1. every fact file has valid frontmatter with `name`, `description`, and `metadata.type`;
 2. every fact file has exactly one line in `MEMO.md`, and every line points to an existing file;
 3. no two files cover the same fact;
-4. only files inside `{memory-path}` were modified.
+4. `project_current-state.md`, when it exists, matches how this session ended;
+5. only files inside `{memory-path}` were modified.
 
 If a check fails, fix it before reporting. Report the files created, updated, and deleted, and the recorded next action.
 
