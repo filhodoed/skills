@@ -4,12 +4,20 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-25
+
 ### Added
 
 - `SECURITY.md`, and a contact email (`contato@redcircuit.com.br`) in the plugin and marketplace manifests.
 - README: how to install as a Claude Code plugin.
 - CI: Semgrep and Gitleaks on pull requests and on pushes to `dev` and `main`.
 - CI: the standard `ci.yml` from the repository template, ending in the `CI (portão)` job.
+- `memo`: a session that worked on several targets now saves the memory of each one.
+
+### Changed
+
+- `memo`: `project_current-state.md` holds only where the work stands, next actions, blockers, and open decisions. Backlog and technical debt move to `project_backlog.md`, opened on demand.
+- `memo`: the state is written last, after reading it again, so an open next action left by a parallel session is not lost.
 
 ## [3.0.0] - 2026-12-23
 
