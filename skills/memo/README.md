@@ -6,6 +6,7 @@ Memo keeps project memory as one file per durable fact, plus a short index, `MEM
 
 - writes each decision, preference, or pointer worth keeping as its own small file, typed `user`, `feedback`, `project`, or `reference`;
 - updates or deletes an existing fact instead of duplicating it;
+- retires closed facts, keeping only what can still change future work, and quotes each deleted fact in the report;
 - keeps `project_current-state.md` short: where the work stands, next actions, blockers, and open decisions, with backlog in a separate fact;
 - covers every project a session worked on, and keeps next actions left open by parallel sessions;
 - maintains `MEMO.md`, one line per fact, the only file an agent needs to read first;
