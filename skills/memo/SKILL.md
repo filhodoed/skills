@@ -63,6 +63,8 @@ Before creating a file, read the index and check for a fact that already covers 
 
 Update it at closeout, after every other fact. Read it again right before writing, because another session may have changed it. Drop what is done, and keep any open next action that this session did not finish.
 
+Rewrite the file, never append to it. Use four parts, and omit the empty ones: where the work stands (at most five short bullets), next actions, blockers, open decisions. A closed issue, a shipped release, or a past fix stays only if it still constrains the next session, and then says how.
+
 Backlog and technical debt do not belong there. When no issue tracker already holds them, keep them in `{memory-path}/project_backlog.md`, an ordinary fact that is opened on demand.
 
 ## The index
@@ -82,7 +84,7 @@ After writing, check that:
 1. every fact file has valid frontmatter with `name`, `description`, and `metadata.type`;
 2. every fact file has exactly one line in `MEMO.md`, and every line points to an existing file;
 3. no two files cover the same fact;
-4. `project_current-state.md`, when it exists, matches how this session ended;
+4. `project_current-state.md`, when it exists, matches how this session ended, and every line in it changes what the next session does: move a durable fact to its own file and delete the rest;
 5. only files inside `{memory-path}` were modified.
 
 If a check fails, fix it before reporting. Report the files created, updated, and deleted, and the recorded next action.

@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - CI: `ci.yml` and `security.yml` no longer run on pushes to `dev`, which only receives code through pull requests that already run them.
+- `memo`: `project_current-state.md` has a fixed shape, is rewritten instead of appended to, and the final check removes every line that does not change what the next session does.
 
 ### Fixed
 
