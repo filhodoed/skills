@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-26
+
+### Added
+
+- `memo`: closed facts are retired at closeout. What still matters moves to the fact that covers it, the rest is deleted, and the report quotes the body of each deleted fact.
+
+### Fixed
+
+- `memo`: a state inherited in another shape is now reshaped in the same run. 3.2.0 could report it and leave it for later.
+
 ## [3.2.0] - 2026-12-26
 
 ### Changed
