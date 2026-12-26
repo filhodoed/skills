@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- CI: `ci.yml` and `security.yml` no longer run on pushes to `dev`, which only receives code through pull requests that already run them.
+
 ## [3.1.0] - 2026-12-25
 
 ### Added
