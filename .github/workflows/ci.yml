@@ -5,8 +5,9 @@ name: CI
 
 on:
   pull_request:
+  # Sem dev: ela só recebe código por PR, que já roda estes checks.
   push:
-    branches: [main, dev]
+    branches: [main]
 
 permissions:
   contents: read
