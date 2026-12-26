@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - CI: `ci.yml` and `security.yml` no longer run on pushes to `dev`, which only receives code through pull requests that already run them.
 
+### Fixed
+
+- CI: Semgrep now scans. Without a token it exited with an error and the check still passed.
+
 ## [3.1.0] - 2026-12-25
 
 ### Added
